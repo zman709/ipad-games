@@ -1,0 +1,12 @@
+#board { position: relative; flex: 1; min-height: 0; }
+#win {
+  position: absolute;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #000a;
+}
+#win[hidden] { display: none; }
+#win p { font-size: 56px; font-weight: 700; margin: 0 0 20px; }

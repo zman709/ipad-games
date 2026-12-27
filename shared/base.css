@@ -1,0 +1,37 @@
+/* Makes a web page behave like an app on the iPad: no scrolling, zooming or text selection. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  font: 18px system-ui, sans-serif;
+  background: #14532d;
+  color: #fff;
+}
+.toolbar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; }
+.toolbar .status { margin-left: auto; font-size: 15px; opacity: .75; }
+button {
+  font: inherit;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #ffffff26;
+  color: inherit;
+  touch-action: manipulation;
+}
+button:active { background: #ffffff4d; }
+button:disabled { opacity: .4; }

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Solitaire</title>
+<meta name="theme-color" content="#14532d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Solitaire">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="../shared/cards.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<div class="toolbar">
+  <button id="new">New game</button>
+  <button id="undo">Undo</button>
+  <span class="status" id="status"></span>
+</div>
+<div id="board"></div>
+<div id="win" hidden>
+  <p>You won!</p>
+  <button id="again">Play again</button>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
