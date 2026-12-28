@@ -35,7 +35,7 @@ export const TABLES = [
 ];
 
 // The same numbers every time, so a table always looks the same.
-function randomFrom(seed) {
+export function randomFrom(seed) {
   let a = seed;
   return () => {
     a = (a + 0x6d2b79f5) | 0;
@@ -46,7 +46,7 @@ function randomFrom(seed) {
 }
 
 // Soft blotches from -1 to 1, `across` by `down` of them, matching at opposite edges.
-function clouds(size, across, down, seed) {
+export function clouds(size, across, down, seed) {
   const random = randomFrom(seed);
   const grid = Float32Array.from({ length: across * down }, () => random() * 2 - 1);
   const out = new Float32Array(size * size);
@@ -73,17 +73,17 @@ function clouds(size, across, down, seed) {
 }
 
 // Adds several layers together: [layer, strength] pairs.
-const mix = (size, ...layers) => {
+export const mix = (size, ...layers) => {
   const out = new Float32Array(size * size);
   for (const [layer, strength] of layers) for (let i = 0; i < out.length; i++) out[i] += layer[i] * strength;
   return out;
 };
-const grain = (size, seed) => {
+export const grain = (size, seed) => {
   const random = randomFrom(seed);
   return Float32Array.from({ length: size * size }, () => random() * 2 - 1);
 };
 // Short stray hairs. `angle(random)` gives the direction of each one.
-function hairs(size, count, [shortest, longest], angle, seed, curl = 0.12) {
+export function hairs(size, count, [shortest, longest], angle, seed, curl = 0.12) {
   const random = randomFrom(seed);
   const out = new Float32Array(size * size);
   const wrap = v => ((Math.round(v) % size) + size) % size;
@@ -103,7 +103,7 @@ function hairs(size, count, [shortest, longest], angle, seed, curl = 0.12) {
   }
   return out;
 }
-const each = (size, fn) => {
+export const each = (size, fn) => {
   const out = new Float32Array(size * size);
   for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) out[y * size + x] = fn(x, y);
   return out;

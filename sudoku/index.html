@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sudoku</title>
+<meta name="theme-color" content="#e2ded3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sudoku">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<header>
+  <div><button id="open-new">New game</button></div>
+  <div class="title">
+    <strong id="level"></strong>
+    <span id="status" role="status"></span>
+  </div>
+  <div>
+    <button id="open-stats">Stats</button>
+    <button id="open-settings">Settings</button>
+  </div>
+</header>
+<main>
+  <div class="board" id="board" aria-label="Sudoku board"></div>
+  <div class="side">
+    <div class="keys" id="keys"></div>
+    <div class="tools">
+      <button id="undo">Undo</button>
+      <button id="erase">Erase</button>
+      <button id="notes" aria-pressed="false">Notes</button>
+      <button id="hint">Hint</button>
+    </div>
+  </div>
+</main>
+
+<dialog id="new" class="card" aria-labelledby="new-title">
+  <h2 id="new-title"></h2>
+  <p id="new-text"></p>
+  <div class="levels" id="levels">
+    <button value="easy">Easy<small>Plenty of numbers to start from</small></button>
+    <button value="medium">Medium<small>Fewer numbers, trickier steps</small></button>
+    <button value="hard">Hard<small>Few numbers, and you’ll need notes</small></button>
+  </div>
+  <div class="pair">
+    <button id="restart">Restart this puzzle</button>
+    <button id="close-new" class="close"></button>
+  </div>
+</dialog>
+
+<dialog id="stats" class="card" aria-labelledby="stats-title">
+  <h2 id="stats-title">Stats</h2>
+  <dl class="figures" id="figures"></dl>
+  <table id="table"></table>
+  <p>A puzzle counts once you solve it, or give it up for another.</p>
+  <div class="pair">
+    <button id="reset">Reset stats</button>
+    <button class="close">Done</button>
+  </div>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <header>
+    <h2 id="settings-title">Settings</h2>
+    <button class="close">Done</button>
+  </header>
+  <h3>Mark mistakes</h3>
+  <div class="choices" id="show">
+    <button value="all">Any wrong number</button>
+    <button value="repeats">Repeats only</button>
+    <button value="none">Never</button>
+  </div>
+  <h3>Tidy my notes when I enter a number</h3>
+  <div class="choices" id="tidy">
+    <button value="on">Yes</button>
+    <button value="off">No</button>
+  </div>
+  <div id="looks"></div>
+</dialog>
+<script type="module" src="game.js"></script>
+</body>
+</html>

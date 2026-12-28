@@ -1,0 +1,23 @@
+// Every file the game needs to run offline. Add new files here.
+self.GAME = {
+  name: 'sudoku',
+  files: [
+    './',
+    'manifest.json',
+    'icon.png',
+    'game.css',
+    'game.js',
+    'looks.js',
+    'rules.js',
+    'stats.js',
+    'art/digits.js',
+    'art/textures.js',
+    'art/themes.js',
+    '../shared/base.css',
+    '../shared/app.js',
+    '../shared/art/kit.js',
+    '../shared/art/letters.js',
+    '../shared/art/tables.js',
+  ],
+};
+importScripts('../shared/sw-core.js');
