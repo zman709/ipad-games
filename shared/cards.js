@@ -1,6 +1,5 @@
 // A standard deck. Cards are numbers 0-51: suit = 0-3, rank = 0 (ace) to 12 (king).
 
-export const SUITS = ['♠', '♥', '♣', '♦'];
 export const RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
 
 export const suitOf = card => Math.floor(card / 13);
@@ -16,12 +15,17 @@ export function shuffledDeck(random = Math.random) {
   return deck;
 }
 
+const RANK_NAMES = { A: 'Ace', J: 'Jack', Q: 'Queen', K: 'King' };
+const SUIT_NAMES = ['spades', 'hearts', 'clubs', 'diamonds'];
+export const cardName = card => `${RANK_NAMES[RANKS[rankOf(card)]] ?? RANKS[rankOf(card)]} of ${SUIT_NAMES[suitOf(card)]}`;
+
+// An empty card. dressCards in looks.js adds the pictures.
 export function createCardElement(card) {
-  // \uFE0E stops the iPad from drawing suits as emoji.
-  const suit = SUITS[suitOf(card)] + '\uFE0E';
   const el = document.createElement('div');
-  el.className = `card ${isRed(card) ? 'red' : 'black'}`;
+  el.className = 'card';
   el.dataset.card = card;
-  el.innerHTML = `<span class="corner">${RANKS[rankOf(card)]}${suit}</span><span class="pip">${suit}</span>`;
+  for (const [side, alt] of [['back', ''], ['face', cardName(card)]]) {
+    el.append(Object.assign(new Image(), { className: side, alt, draggable: false }));
+  }
   return el;
 }

@@ -1,46 +1,36 @@
-/* Set --card-w and --card-h on a parent element. */
+/* A card has two pictures, a back and a face. Set --card-w and --card-h on a parent element. */
 .card, .slot {
   position: absolute;
   left: 0;
   top: 0;
   width: var(--card-w);
   height: var(--card-h);
-  border-radius: calc(var(--card-w) * .08);
+  border-radius: calc(var(--card-w) * var(--card-corner, .064));
 }
 .card {
-  background: #fff;
-  border: 1px solid #8a8a8a;
-  transition: transform .16s ease-out;
+  box-shadow: 0 1px 3px #0008;
+  transition: transform .2s ease-out var(--wait, 0s), box-shadow .2s var(--wait, 0s);
 }
-.card.red { color: #c81e1e; }
-.card.black { color: #111; }
-.card .corner {
+/* Deep in a pile. Without this, dozens of stacked shadows add up to a black ring. */
+.card.buried { box-shadow: none; }
+.card img {
   position: absolute;
-  left: 7%;
-  top: 2%;
-  font-size: calc(var(--card-w) * .27);
-  font-weight: 700;
-  letter-spacing: -.03em;
-  white-space: nowrap;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Halfway through a flip, when the card is edge on, the sides swap. */
+  transition: transform .26s ease-in-out var(--wait, 0s), visibility 0s calc(var(--wait, 0s) + .13s);
+  pointer-events: none;
 }
-.card .pip {
-  position: absolute;
-  inset: 30% 0 0;
-  display: grid;
-  place-items: center;
-  font-size: calc(var(--card-w) * .6);
-  line-height: 1;
-}
-.card.down {
-  background: repeating-linear-gradient(45deg, #1e40af 0 6px, #2a52c9 6px 12px);
-  border: calc(var(--card-w) * .05) solid #fff;
-}
-.card.down span { display: none; }
-.card.dragging { transition: none; box-shadow: 0 8px 18px #0007; }
+.card .face, .card.down .back { transform: perspective(900px) rotateY(0deg); visibility: inherit; }
+.card .back { transform: perspective(900px) rotateY(180deg); visibility: hidden; }
+.card.down .face { transform: perspective(900px) rotateY(-180deg); visibility: hidden; }
+.card.dragging { transition: box-shadow .1s; box-shadow: 0 10px 22px #0009; }
 .slot {
   display: grid;
   place-items: center;
-  border: 2px solid #ffffff40;
-  color: #ffffff40;
+  border: 2px solid #ffffff59;
+  color: #ffffff59;
   font-size: calc(var(--card-w) * .5);
 }
+@media (prefers-reduced-motion: reduce) { .card, .card img { transition: none; } }

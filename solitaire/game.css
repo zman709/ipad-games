@@ -1,4 +1,24 @@
-#board { position: relative; flex: 1; min-height: 0; }
+body { padding: 0; background: #211e1d; }
+
+/* The table fills the screen. On an iPad the Home bar sits over the bottom rail. */
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: env(safe-area-inset-top) var(--edge) max(var(--edge), env(safe-area-inset-bottom));
+}
+.toolbar { padding: 9px 4px; border-bottom: 2px var(--stitches) var(--trim); margin-bottom: 4px; }
+.toolbar button { background: #0007; box-shadow: inset 0 0 0 1px #ffffff40; }
+.toolbar button:active { background: #000b; }
+.toolbar .status { opacity: 1; text-shadow: 0 1px 2px #000; }
+#finish { background: #fff; color: #211e1d; font-weight: 600; }
+
+#board { flex: 1; min-height: 0; overflow: hidden; }
+/* Until the cards have their pictures, and while the screen is turning, nothing should glide about. */
+#board:not(.ready) .card { visibility: hidden; }
+#board.still .card, #board.still .card img { transition: none; }
+
 #win {
   position: absolute;
   inset: 0;
@@ -6,7 +26,48 @@
   display: grid;
   place-content: center;
   justify-items: center;
-  background: #000a;
+  background: #0008;
+  animation: appear .4s;
 }
 #win[hidden] { display: none; }
-#win p { font-size: 56px; font-weight: 700; margin: 0 0 20px; }
+#win p { font: 700 64px/1 ui-serif, 'New York', Georgia, serif; margin: 0 0 24px; }
+#win button { background: #fff; color: #211e1d; font-weight: 600; padding: 0 28px; }
+
+/* Settings slide in from the right, leaving the table in view so changes can be seen straight away. */
+#settings {
+  width: min(460px, 100%);
+  height: 100%;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: #211e1d;
+  color: #fff;
+  color-scheme: dark;
+  box-shadow: 0 0 40px #000c;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  animation: slide .25s ease-out;
+}
+#settings::backdrop { background: #0000; }
+.panel { padding: 0 max(18px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) 18px; }
+.panel header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(14px + env(safe-area-inset-top)) 0 12px;
+  background: #211e1d;
+}
+h2 { font-size: 26px; margin: 0; }
+h3 { font-size: 18px; margin: 22px 0 10px; }
+.picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choices button[aria-pressed='true'] { background: #fff; color: #211e1d; font-weight: 600; }
+
+@keyframes slide { from { transform: translateX(100%); } }
+@keyframes appear { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #settings, #win { animation: none; } }

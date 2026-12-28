@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Solitaire</title>
-<meta name="theme-color" content="#14532d">
+<meta name="theme-color" content="#211e1d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Solitaire">
 <link rel="manifest" href="manifest.json">
@@ -12,19 +12,41 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="stylesheet" href="../shared/base.css">
 <link rel="stylesheet" href="../shared/cards.css">
+<link rel="stylesheet" href="../shared/looks.css">
 <link rel="stylesheet" href="game.css">
 </head>
 <body>
-<div class="toolbar">
-  <button id="new">New game</button>
-  <button id="undo">Undo</button>
-  <span class="status" id="status"></span>
-</div>
-<div id="board"></div>
-<div id="win" hidden>
-  <p>You won!</p>
-  <button id="again">Play again</button>
-</div>
+<main class="table">
+  <div class="rail toolbar">
+    <button id="new">New game</button>
+    <button id="undo">Undo</button>
+    <button id="finish" hidden>Finish</button>
+    <span class="status" id="status"></span>
+    <button id="open-settings">Settings</button>
+  </div>
+  <div class="felt" id="board">
+    <div id="win" hidden>
+      <p>You won!</p>
+      <button id="again">Play again</button>
+    </div>
+  </div>
+</main>
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="panel">
+    <header>
+      <h2 id="settings-title">Settings</h2>
+      <button id="done">Done</button>
+    </header>
+    <h3>Cards turned over at a time</h3>
+    <div class="choices" id="draw">
+      <button value="1">One</button>
+      <button value="3">Three</button>
+    </div>
+    <h3>Table</h3>
+    <div class="picks" id="tables"></div>
+    <div id="sets"></div>
+  </div>
+</dialog>
 <script type="module" src="game.js"></script>
 </body>
 </html>

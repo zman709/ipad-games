@@ -1,4 +1,4 @@
-// Klondike rules (draw one, unlimited passes through the deck). No drawing or touch code here.
+// Klondike rules (draw one or three, unlimited passes through the deck). No drawing or touch code here.
 //
 // state.piles: 13 lists of cards, last card on top
 //   0 = stock, 1 = waste, 2-5 = foundations, 6-12 = tableau columns
@@ -66,12 +66,12 @@ export function move(state, from, index, to) {
   if (TABLEAU.includes(from) && left > 0 && state.down[from] === left) state.down[from]--;
 }
 
-// Turns over one stock card, or flips the waste back when the stock is empty.
-export function draw(state) {
+// Turns over `count` stock cards (fewer if it runs out), or flips the waste back when the stock is empty.
+export function draw(state, count) {
   const stock = state.piles[STOCK];
   const waste = state.piles[WASTE];
   if (stock.length > 0) {
-    waste.push(stock.pop());
+    waste.push(...stock.splice(-count).reverse());
   } else if (waste.length > 0) {
     stock.push(...waste.splice(0).reverse());
   } else {
@@ -97,6 +97,31 @@ export function bestMove(state, from, index) {
 }
 
 export const isWon = state => FOUNDATIONS.every(pile => state.piles[pile].length === 13);
+
+// Is the rest of the game certain to work out? It is once every column is face up, because the lowest card
+// left can always be reached. When drawing three, that also needs the stock and waste to be used up.
+export function canFinish(state, count) {
+  if (isWon(state) || TABLEAU.some(pile => state.down[pile] > 0)) return false;
+  return count === 1 || state.piles[STOCK].length + state.piles[WASTE].length === 0;
+}
+
+// Plays every remaining card to the foundations. Returns the cards in the order they went.
+export function finish(state) {
+  const order = [];
+  while (!isWon(state)) {
+    const next = [WASTE, ...TABLEAU].flatMap(from => {
+      const index = state.piles[from].length - 1;
+      return FOUNDATIONS.filter(to => canMove(state, from, index, to)).map(to => [from, index, to]);
+    })[0];
+    if (next) {
+      order.push(state.piles[next[0]][next[1]]);
+      move(state, ...next);
+    } else {
+      draw(state, 1);
+    }
+  }
+  return order;
+}
 
 // Guards against loading a damaged save.
 export function isValid(state) {

@@ -1,0 +1,51 @@
+/* Card tables and the buttons for choosing cards and tables. looks.js fills in the --cloth, --rail and --trim values. */
+
+.table {
+  --edge: 14px;
+  position: relative;
+  padding: 0 var(--edge) var(--edge);
+  background: var(--rail) 0 0 / var(--rail-size);
+  overflow: hidden;
+}
+/* The rail's sides, with the grain running up and down. */
+.table::before, .table::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--edge);
+  background: var(--rail-side) 0 0 / var(--rail-size);
+}
+.table::after { inset: 0 0 0 auto; }
+.felt {
+  position: relative;
+  border: 2px solid var(--trim);
+  border-radius: 10px;
+  /* A lamp overhead, falling away towards the edges. */
+  background:
+    radial-gradient(ellipse 75% 80% at 50% 38%, #ffffff1c, #fff0 70%),
+    radial-gradient(ellipse 95% 95% at 50% 42%, #0000 45%, #00000073),
+    var(--cloth) 0 0 / var(--cloth-size);
+  box-shadow: inset 0 3px 14px #000a;
+}
+
+.pick {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 7px 7px 9px;
+  border: 0;
+  border-radius: 10px;
+  background: #3a3432;
+  color: #fff;
+  font: 600 15px/1.25 system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pick span { padding: 7px 2px 0; }
+.pick[aria-pressed='true'] { background: #fff; color: #211e1d; }
+.pick img { display: block; width: 100%; min-width: 0; aspect-ratio: 5 / 7; filter: drop-shadow(0 1px 2px #0007); }
+.pick .table { --edge: 7px; border-radius: 8px; box-shadow: 0 0 0 1px #ffffff26; }
+.pick .rail { min-height: 16px; }
+.pick .felt { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; min-height: 52px; padding: 10px; border-width: 1px; border-radius: 5px; }
+.pick > .felt { border: 0; box-shadow: none; }
