@@ -11,13 +11,13 @@ self.GAME = {
     'rules.js',
     'stats.js',
     'art/digits.js',
-    'art/textures.js',
     'art/themes.js',
     '../shared/base.css',
     '../shared/app.js',
     '../shared/art/kit.js',
     '../shared/art/letters.js',
     '../shared/art/tables.js',
+    '../shared/art/textures.js',
   ],
 };
 importScripts('../shared/sw-core.js');

@@ -2,7 +2,7 @@
 
 import { STYLES } from './art/themes.js';
 import { DIGITS } from './art/digits.js';
-import { tile } from './art/textures.js';
+import { tile } from '../shared/art/textures.js';
 import { seeEachOther } from './rules.js';
 
 export { STYLES };

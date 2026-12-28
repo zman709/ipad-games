@@ -1,7 +1,7 @@
-// Surfaces for the sudoku boards and the space around them. There are no image files: each is worked out
+// Surfaces for the sudoku and word search boards and the space around them. There are no image files: each is worked out
 // once, as a tile that repeats without a visible join. Wood and leather come from the card tables.
 
-import { randomFrom, clouds, mix, grain, hairs, each, tile as tableTile } from '../../shared/art/tables.js';
+import { randomFrom, clouds, mix, grain, hairs, each, tile as tableTile } from './tables.js';
 
 const TAU = Math.PI * 2;
 

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Word Search</title>
+<meta name="theme-color" content="#eeece5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Word Search">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="../shared/base.css">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<header>
+  <div><button id="open-new">New game</button></div>
+  <div class="title">
+    <strong id="topic"></strong>
+    <span id="status" role="status"></span>
+  </div>
+  <div>
+    <button id="open-stats">Stats</button>
+    <button id="open-settings">Settings</button>
+  </div>
+</header>
+<main id="table">
+  <div class="board" id="board" role="img" aria-label="Letter grid"></div>
+  <div class="side">
+    <div class="list"><ul id="words" aria-label="Words to find"></ul></div>
+    <button id="hint">Hint</button>
+  </div>
+</main>
+
+<dialog id="new" class="card" aria-labelledby="new-title">
+  <h2 id="new-title"></h2>
+  <p id="new-text"></p>
+  <h3>Topic</h3>
+  <div class="topics" id="topics"></div>
+  <h3>Start a game</h3>
+  <div class="levels" id="levels">
+    <button value="easy">Easy<small>8 words, across and down</small></button>
+    <button value="medium">Medium<small>12 words, diagonals too</small></button>
+    <button value="hard">Hard<small>16 words, any direction, even backwards</small></button>
+  </div>
+  <div class="pair">
+    <button id="restart">Restart this puzzle</button>
+    <button id="close-new" class="close"></button>
+  </div>
+</dialog>
+
+<dialog id="stats" class="card" aria-labelledby="stats-title">
+  <h2 id="stats-title">Stats</h2>
+  <dl class="figures" id="figures"></dl>
+  <table id="numbers"></table>
+  <p>A puzzle counts once you find every word, or give it up for another. Words that a hint marked for you aren’t counted as found.</p>
+  <div class="pair">
+    <button id="reset">Reset stats</button>
+    <button class="close">Done</button>
+  </div>
+</dialog>
+
+<dialog id="settings" aria-labelledby="settings-title">
+  <header>
+    <h2 id="settings-title">Settings</h2>
+    <button class="close">Done</button>
+  </header>
+  <div id="looks"></div>
+</dialog>
+<script type="module" src="game.js"></script>
+</body>
+</html>

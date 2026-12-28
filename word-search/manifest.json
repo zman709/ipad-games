@@ -1,0 +1,10 @@
+{
+  "name": "Word Search",
+  "short_name": "Word Search",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eeece5",
+  "theme_color": "#eeece5",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png" }]
+}
